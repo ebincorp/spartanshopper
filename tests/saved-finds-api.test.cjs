@@ -4,6 +4,7 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const ts = require('typescript')
 function load(file, imports = {}) {
+  if (file === 'app/api/saved-finds/route.ts') imports['@/lib/cj-deal-photo'] = load('lib/cj-deal-photo.ts')
   const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText
   const exports = {}
   vm.runInNewContext(code, { exports, require: name => imports[name] ?? (name === '@/lib/deal-price' ? load('lib/deal-price.ts') : (name === './offerExpiry' ? require('../lib/offerExpiry.ts') : require(name))), URL, process, Buffer, console })
